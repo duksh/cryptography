@@ -59,6 +59,9 @@ jobs:
 
   manylinux:
     needs: [sdist]
+    # ppc64le runners are not allocated to forks; skip those legs so PR runs
+    # of this workflow can complete.
+    if: github.repository_owner == 'pyca' || matrix.MANYLINUX.RUNNER != 'ubuntu-24.04-ppc64le'
     runs-on: ${{ matrix.MANYLINUX.RUNNER }}
     container:
       image: ghcr.io/pyca/${{ matrix.MANYLINUX.CONTAINER }}

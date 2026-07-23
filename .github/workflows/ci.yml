@@ -168,6 +168,9 @@ jobs:
   distros:
     runs-on: ${{ matrix.IMAGE.RUNNER }}
     container: ghcr.io/pyca/cryptography-runner-${{ matrix.IMAGE.IMAGE }}
+    # ppc64le runners are not allocated to forks; skip those legs so the run
+    # can complete (all-green treats partially-skipped matrices as success).
+    if: github.repository_owner == 'pyca' || matrix.IMAGE.RUNNER != 'ubuntu-24.04-ppc64le'
     strategy:
       fail-fast: false
       matrix:
