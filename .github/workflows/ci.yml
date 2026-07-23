@@ -168,9 +168,6 @@ jobs:
   distros:
     runs-on: ${{ matrix.IMAGE.RUNNER }}
     container: ghcr.io/pyca/cryptography-runner-${{ matrix.IMAGE.IMAGE }}
-    # ppc64le runners are not allocated to forks; skip those legs so the run
-    # can complete (all-green treats partially-skipped matrices as success).
-    if: github.repository_owner == 'pyca' || matrix.IMAGE.RUNNER != 'ubuntu-24.04-ppc64le'
     strategy:
       fail-fast: false
       matrix:
@@ -188,7 +185,10 @@ jobs:
 
           - {IMAGE: "ubuntu-rolling:aarch64", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-arm"}
           - {IMAGE: "ubuntu-rolling:armv7l", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-arm"}
-          - {IMAGE: "ubuntu-rolling:ppc64le", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-ppc64le"}
+          # Removed on this fork: ubuntu-24.04-ppc64le runners are never
+          # allocated outside the pyca org, so the leg queues forever and
+          # keeps all-green from reporting.
+          # - {IMAGE: "ubuntu-rolling:ppc64le", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-ppc64le"}
     timeout-minutes: 15
     env:
       RUSTUP_HOME: /root/.rustup
