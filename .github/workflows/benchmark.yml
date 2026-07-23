@@ -25,6 +25,9 @@ jobs:
   benchmark:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Benchmarks check out and run code from the upstream repository; not
+    # useful (and unnecessary CI surface) on forks.
+    if: github.repository_owner == 'pyca'
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         timeout-minutes: 3
