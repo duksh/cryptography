@@ -213,6 +213,10 @@ linkcheck_ignore = [
     r"https://github.com",
     # 403s
     r"https://e-trust.gosuslugi.ru/",
+    # Returns 403 to CI/cloud IP ranges
+    r"https://eprint.iacr.org",
+    # Consistently exceeds the linkcheck timeout from CI runners
+    r"https://alexgaynor.net",
 ]
 
 autosectionlabel_prefix_document = True

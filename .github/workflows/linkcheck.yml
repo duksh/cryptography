@@ -18,6 +18,10 @@ jobs:
   docs-linkcheck:
     runs-on: ubuntu-latest
     name: "linkcheck"
+    # The weekly scheduled run fails on forks whenever an external site
+    # blocks CI traffic or is slow; keep it upstream-only. PR runs (for
+    # changes to docs/conf.py or this file) still work everywhere.
+    if: github.repository_owner == 'pyca' || github.event_name == 'pull_request'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
