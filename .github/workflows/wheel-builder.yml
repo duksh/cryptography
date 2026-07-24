@@ -27,6 +27,10 @@ jobs:
   sdist:
     runs-on: ubuntu-latest
     name: sdists
+    # Keep forks from running release builds on tag pushes or dispatches
+    # (pull_request runs are kept so workflow changes stay testable). All
+    # other jobs need this one, so skipping it skips the entire workflow.
+    if: github.repository_owner == 'pyca' || github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
