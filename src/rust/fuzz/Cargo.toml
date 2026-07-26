@@ -21,4 +21,47 @@ test = false
 doc = false
 bench = false
 
+
+[[bin]]
+name = "parse_crl"
+path = "fuzz_targets/parse_crl.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_csr"
+path = "fuzz_targets/parse_csr.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_ocsp_req"
+path = "fuzz_targets/parse_ocsp_req.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_ocsp_resp"
+path = "fuzz_targets/parse_ocsp_resp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_pkcs7"
+path = "fuzz_targets/parse_pkcs7.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_pkcs12"
+path = "fuzz_targets/parse_pkcs12.rs"
+test = false
+doc = false
+bench = false
+
 [workspace]
