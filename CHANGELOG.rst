@@ -1,13 +1,35 @@
 Changelog
 =========
 
-.. _v50-0-0:
+.. _v51-0-0:
 
-50.0.0 - `main`_
+51.0.0 - `main`_
 ~~~~~~~~~~~~~~~~
 
 .. note:: This version is not yet released and is under active development.
 
+.. _v50-0-0:
+
+50.0.0 - 2026-07-31
+~~~~~~~~~~~~~~~~~~~
+
+* **SECURITY ISSUE**:
+  :func:`~cryptography.hazmat.primitives.serialization.pkcs7.pkcs7_decrypt_der`
+  and its PEM and S/MIME variants no longer expose distinguishable errors or
+  timing when unwrapping a ``RecipientInfo``'s ``encryptedKey``, which could
+  act as a Bleichenbacher oracle for callers that decrypt untrusted messages.
+  A random key is now substituted on failure, as described in :rfc:`3218`.
+  Credit to **@X1AOxiang** for reporting the issue
+* Deprecated Diffie-Hellman key exchange over finite fields (FFDH).
+  Everything FFDH is deprecated, including the types in
+  ``cryptography.hazmat.primitives.asymmetric.dh`` and loading FFDH keys or
+  parameters with the key loading APIs. Users should migrate to a more
+  modern key exchange algorithm.
+* Added ``xof()`` class methods to
+  :class:`~cryptography.hazmat.primitives.hashes.SHAKE128` and
+  :class:`~cryptography.hazmat.primitives.hashes.SHAKE256` for constructing
+  algorithm instances configured for use with
+  :class:`~cryptography.hazmat.primitives.hashes.XOFHash`.
 * The :mod:`X.509 verification <cryptography.x509.verification>` APIs are now
   considered stable and are subject to our API stability policy.
 * Added the :doc:`/cobblestone` recipe, an implementation of the
@@ -53,6 +75,9 @@ Changelog
   compared with ``==``.
 * :class:`~cryptography.x509.CertificateBuilder` now supports creating unsigned
   certificates (:rfc:`9925`) with the ``create_unsigned`` method.
+* The :mod:`X.509 verification <cryptography.x509.verification>` APIs now
+  permit ML-DSA-44, ML-DSA-65, and ML-DSA-87 (:rfc:`9881`) public keys and
+  signatures by default.
 
 .. _v49-0-0:
 

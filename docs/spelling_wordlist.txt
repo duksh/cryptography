@@ -71,6 +71,7 @@ facto
 fallback
 Fernet
 fernet
+FFDH
 FIPS
 Gaynor
 GiB
@@ -172,6 +173,7 @@ unencrypted
 unicode
 uninstantiated
 unpadded
+untrusted
 unpadding
 unsafety
 validator
