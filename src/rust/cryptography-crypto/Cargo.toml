@@ -9,3 +9,4 @@ license.workspace = true
 
 [dependencies]
 openssl.workspace = true
+zeroize.workspace = true

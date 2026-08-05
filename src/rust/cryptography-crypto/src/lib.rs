@@ -6,3 +6,6 @@ pub mod constant_time;
 pub mod encoding;
 pub mod pbkdf1;
 pub mod pkcs12;
+pub mod secret;
+
+pub use zeroize;

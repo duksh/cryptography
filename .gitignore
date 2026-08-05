@@ -1,18 +1,78 @@
+```
+# Compiled and build artifacts
+*.pyc
 __pycache__/
-_build/
-build/
-dist/
-htmlcov/
+*.o
+*.obj
 *.so
-.tox/
-.cache/
-.coverage
-*.egg-info/
-*.egg
-.eggs/
-*.py[cdo]
-.hypothesis/
+*.dll
+*.exe
+*.class
+*.a
+*.lib
+*.dylib
+*.jar
+*.war
+*.zip
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+.env
+.env.local
+.env.*
+
+# Rust specific
 target/
-.rust-cov/
-*.lcov
-*.profdata
+Cargo.lock
+
+# Python specific
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+```
